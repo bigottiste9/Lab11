@@ -26,6 +26,8 @@ class View:
 
     def load_interface(self):
         """ Crea e aggiunge gli elementi di UI alla pagina e la aggiorna. """
+        if self.controller is None:
+            raise RuntimeError("Controller non impostato")
         # Intestazione
         self.txt_titolo = ft.Text(value="Gestione Rete Ferroviaria", size=38, weight=ft.FontWeight.BOLD)
 

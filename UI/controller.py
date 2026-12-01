@@ -27,12 +27,21 @@ class Controller:
 
         # aggiorna l'area risultati
         self._view.lista_visualizzazione.controls.clear()
+        nodes = self._model.get_nodes()
+        if len(nodes) == 0:
+            self._view.dd_stazione.disabled = True
+            self._view.pulsante_raggiungibili.disabled = True
+            self._view.dd_stazione.options.clear()
+            self._view.dd_stazione.value = None
+            self._current_stazione = None
+            self._view.update()
+            return
         num_cc = self._model.get_num_connected_components()
         self._view.lista_visualizzazione.controls.append(
             ft.Text(f"Il grafo ha {num_cc} componenti connesse."))
         self._view.lista_visualizzazione.controls.append(ft.Text("Di seguito il dettaglio sui nodi:"))
 
-        nodes = self._model.get_nodes()
+
         if nodes is not None:
             for n in nodes:
                 # n è un oggetto Stazione
